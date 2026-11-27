@@ -22,7 +22,6 @@
 | `grupo-4/apoio-formulario-avaliacao.md` | Perguntas do formulário de avaliação |
 | `grupo-4/apoio-qrcode.html` | QR Code do formulário de avaliação para projetar (F11). Precisa de internet |
 | `grupo-4/apoio-lista-presenca.html` | Lista de presença para imprimir |
-| `grupo-4/apoio-certificados.html` | Cola os nomes e gera um certificado por página (imprimir ou salvar em PDF) |
 
 ## Para o Grupo 3
 
