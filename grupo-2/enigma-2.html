@@ -1,0 +1,21 @@
+<div id="enigma-2" class="enigma-container" style="display:none;">
+  <h2>Fase 02 // OSINT & Engenharia Social</h2>
+  <p>A senha segue o padrão: nome do animal de estimação + ano de nascimento + "!".</p>
+  <input type="text" id="flag-enigma-2" placeholder="Digite a senha descoberta..." autocomplete="off">
+  <button onclick="validarEnigma2()">Validar</button>
+  <p id="feedback-enigma-2"></p>
+</div>
+
+<script>
+  function validarEnigma2() {
+    const resposta = document.getElementById('flag-enigma-2').value.trim();
+    const feedback = document.getElementById('feedback-enigma-2');
+
+    if (resposta === 'Zeus1994!') {
+      feedback.textContent = 'Senha quebrada! Acesso concedido.';
+      // Chamar função do Grupo 3 para avançar ao Enigma 3
+    } else {
+      feedback.textContent = 'Senha incorreta. Confira maiúsculas, nome do pet, ano e o símbolo "!".';
+    }
+  }
+</script>

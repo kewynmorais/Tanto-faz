@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Grupo 2 · Divisão de equipes</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", Arial, sans-serif; color: #1f2328; background: #fff; margin: 0; padding: 24px 16px; }
+  main { max-width: 900px; margin: 0 auto; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  p { color: #57606a; margin: 0 0 14px; font-size: 14px; }
+  textarea { width: 100%; height: 220px; font: 14px Consolas, monospace; padding: 10px; border: 1px solid #d0d7de; border-radius: 6px; }
+  .linha { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 12px 0 20px; }
+  input { width: 70px; padding: 6px; font-size: 15px; }
+  button { padding: 8px 16px; font-size: 14px; border: 0; border-radius: 6px; background: #2563eb; color: #fff; cursor: pointer; }
+  button.sec { background: #57606a; }
+  #equipes { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+  .eq { border: 2px solid #1f2328; border-radius: 8px; padding: 10px 12px; break-inside: avoid; }
+  .eq h2 { font-size: 16px; margin: 0 0 6px; }
+  .eq ol { margin: 0; padding-left: 20px; font-size: 14px; }
+  @media print { .nao-imprime { display: none; } body { padding: 0; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="nao-imprime">
+    <h1>Divisão de equipes</h1>
+    <p>Cole os nomes (um por linha, dá pra copiar a coluna do Google Sheets das inscrições), escolha quantas equipes e sorteie (cada equipe deve ficar com 3 a 5 pessoas: divida o total por 4 pra ter uma boa ideia). Depois é só imprimir (Ctrl+P).</p>
+    <textarea id="nomes" placeholder="Ana Souza&#10;Bruno Lima&#10;..."></textarea>
+    <div class="linha">
+      <label>Equipes: <input id="qtd" type="number" min="1" value="4"></label>
+      <button onclick="sortear()">Sortear</button>
+      <button class="sec" onclick="window.print()">Imprimir</button>
+      <span id="info"></span>
+    </div>
+  </div>
+  <div id="equipes"></div>
+</main>
+<script>
+  function sortear() {
+    const nomes = document.getElementById('nomes').value.split('\n').map(n => n.trim()).filter(Boolean);
+    const qtd = Math.max(1, parseInt(document.getElementById('qtd').value, 10) || 1);
+    for (let i = nomes.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [nomes[i], nomes[j]] = [nomes[j], nomes[i]];
+    }
+    const equipes = Array.from({ length: qtd }, () => []);
+    nomes.forEach((n, i) => equipes[i % qtd].push(n));
+    const alvo = document.getElementById('equipes');
+    alvo.innerHTML = '';
+    equipes.forEach((eq, i) => {
+      const div = document.createElement('div');
+      div.className = 'eq';
+      const h = document.createElement('h2');
+      h.textContent = 'Equipe ' + (i + 1);
+      const ol = document.createElement('ol');
+      eq.forEach(n => { const li = document.createElement('li'); li.textContent = n; ol.appendChild(li); });
+      div.append(h, ol);
+      alvo.appendChild(div);
+    });
+    document.getElementById('info').textContent = nomes.length + ' participantes em ' + qtd + ' equipes';
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+<div id="enigma-4" class="enigma-container" style="display:none;">
+  <h2>Fase 04 // Segurança Física & Baiting</h2>
+  <p>Siga os protocolos de segurança para dispositivos desconhecidos e insira o código de encerramento.</p>
+  <input type="text" id="flag-enigma-4" placeholder="CÓDIGO_DO_PROTOCOLO" autocomplete="off">
+  <button onclick="validarEnigma4()">Finalizar Missão</button>
+  <p id="feedback-enigma-4"></p>
+</div>
+
+<script>
+  function validarEnigma4() {
+    const resposta = document.getElementById('flag-enigma-4').value.trim().toUpperCase();
+    const feedback = document.getElementById('feedback-enigma-4');
+
+    if (resposta === 'INCIDENTE_REPORTADO_2026') {
+      feedback.textContent = 'Parabéns! Vocês concluíram o Escape Room com segurança!';
+      // Chamar função do Grupo 3 para parar o cronômetro e exibir a tela final
+    } else {
+      feedback.textContent = 'Código inválido. Nunca conecte dispositivos desconhecidos; reporte à segurança!';
+    }
+  }
+</script>

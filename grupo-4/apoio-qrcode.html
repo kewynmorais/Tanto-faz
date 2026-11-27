@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Grupo 4 · QR Code da avaliação</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; background: #0f172a; color: #e2e8f0; font-family: "Segoe UI", Arial, sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px 16px; text-align: center; }
+  .config { display: flex; gap: 8px; width: min(640px, 100%); margin-bottom: 28px; }
+  .config input { flex: 1; padding: 10px; font-size: 15px; border-radius: 6px; border: 1px solid #334155; background: #1e293b; color: #e2e8f0; }
+  .config button { padding: 10px 16px; border: 0; border-radius: 6px; background: #2563eb; color: #fff; font-size: 15px; cursor: pointer; }
+  h1 { font-size: clamp(28px, 5vw, 52px); margin: 0 0 6px; color: #fff; }
+  p { font-size: clamp(16px, 2.4vw, 24px); color: #94a3b8; margin: 0 0 24px; }
+  #qr { background: #fff; padding: 18px; border-radius: 12px; display: inline-block; }
+  #qr img, #qr canvas { display: block; width: min(60vh, 80vw); height: auto; }
+  .dica { margin-top: 18px; font-size: 13px; color: #64748b; }
+</style>
+</head>
+<body>
+  <div class="config" id="config">
+    <input id="url" placeholder="Cole aqui o link do formulário de avaliação" autocomplete="off">
+    <button onclick="gerar()">Gerar</button>
+  </div>
+  <h1>Avalie o Cyber Escape Room</h1>
+  <p>Aponte a câmera do celular · leva 1 minuto</p>
+  <div id="qr"></div>
+  <div class="dica" id="dica">Depois de gerar, aperte F11 pra projetar em tela cheia. Precisa de internet pra carregar o gerador.</div>
+<script>
+  // >>> COLE AQUI O LINK DO FORMULÁRIO DE AVALIAÇÃO (aí o QR já abre pronto) <<<
+  const LINK_FORMULARIO = 'https://docs.google.com/forms/d/e/1FAIpQLSeuEjIWPw3Woevm3Me3T8x1T1Ey6VDG2NI3FoJML-oDzSlB6A/viewform';
+
+  function gerar(link) {
+    const url = (link || document.getElementById('url').value).trim();
+    if (!url) return;
+    const alvo = document.getElementById('qr');
+    alvo.innerHTML = '';
+    alvo.style.display = 'inline-block';
+    new QRCode(alvo, { text: url, width: 600, height: 600, correctLevel: QRCode.CorrectLevel.M });
+    document.getElementById('config').style.display = 'none';
+    document.getElementById('dica').style.display = 'none';
+  }
+  document.getElementById('url').addEventListener('keydown', e => { if (e.key === 'Enter') gerar(); });
+  const inicial = LINK_FORMULARIO || new URLSearchParams(location.search).get('url');
+  if (inicial) gerar(inicial);
+  else document.getElementById('qr').style.display = 'none';
+</script>
+</body>
+</html>

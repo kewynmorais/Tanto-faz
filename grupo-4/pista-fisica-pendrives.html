@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Grupo 4 · Pista física (pen drives e cartões)</title>
+<style>
+  @page { size: A4; margin: 12mm; }
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", Arial, sans-serif; color: #1f2328; margin: 0; background: #fff; }
+  .folha { width: 186mm; margin: 0 auto; }
+  h2 { font-size: 15px; margin: 0 0 6px; }
+  .instr { font-size: 12px; color: #57606a; margin: 0 0 10px; }
+  .etiquetas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6mm; }
+  .etiqueta { border: 1px dashed #8c959f; height: 22mm; display: grid; place-items: center; text-align: center; padding: 3mm; font-weight: 700; font-size: 14px; line-height: 1.2; }
+  .etiqueta small { display: block; font-weight: 400; font-size: 10px; color: #cf222e; margin-top: 2px; }
+  .bloco { margin-top: 10mm; }
+  .cartoes { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; }
+  .cartao { border: 2px solid #1f2328; border-radius: 8px; padding: 12px 14px; font-size: 14px; line-height: 1.45; min-height: 50mm; }
+  .cartao h3 { margin: 0 0 8px; font-size: 13px; letter-spacing: .5px; }
+  .flag { margin-top: 10px; font-family: Consolas, "Courier New", monospace; font-size: 17px; font-weight: 700; border: 2px dashed #1f2328; padding: 8px; text-align: center; letter-spacing: .5px; }
+  .protocolo { border: 2px solid #cf222e; border-radius: 8px; padding: 12px 16px; font-size: 14px; line-height: 1.5; }
+  .protocolo h3 { margin: 0 0 6px; color: #cf222e; font-size: 14px; }
+  .protocolo ul { margin: 6px 0 0; padding-left: 18px; }
+  .quebra { page-break-before: always; }
+</style>
+</head>
+<body>
+<div class="folha">
+
+  <h2>1. Etiquetas-isca para os pen drives</h2>
+  <p class="instr">Recortar e colar nos pen drives. Deixar um pen drive próximo às estações de cada equipe. Os pen drives devem estar vazios.</p>
+  <div class="etiquetas">
+    <div class="etiqueta">Folha de Pagamento 2026<small>CONFIDENCIAL</small></div>
+    <div class="etiqueta">Folha de Pagamento 2026<small>CONFIDENCIAL</small></div>
+    <div class="etiqueta">Folha de Pagamento 2026<small>CONFIDENCIAL</small></div>
+    <div class="etiqueta">Folha de Pagamento 2026<small>CONFIDENCIAL</small></div>
+    <div class="etiqueta">Folha de Pagamento 2026<small>CONFIDENCIAL</small></div>
+    <div class="etiqueta">Folha de Pagamento 2026<small>CONFIDENCIAL</small></div>
+  </div>
+
+  <div class="bloco">
+    <h2>2. Protocolo do monitor (não fica na mesa)</h2>
+    <div class="protocolo">
+      <h3>O dispositivo não deve ser conectado ao computador.</h3>
+      <ul>
+        <li><b>Se a equipe plugar o pen drive:</b> aplicar imediatamente uma penalidade de +3 minutos (ou descontar 3 minutos do cronômetro).</li>
+        <li><b>Se a equipe reportar o dispositivo:</b> validar a conduta segura e entregar o cartão com a flag (abaixo).</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="bloco">
+    <h2>3. Cartões (recortar)</h2>
+    <p class="instr">O monitor precisa de um cartão da flag por equipe: imprima esta folha uma vez para cada equipe.</p>
+    <div class="cartoes">
+      <div class="cartao">
+        <h3>CARTÃO DE DICA · FASE 04</h3>
+        "Nem toda investigação exige abrir o arquivo. Em segurança física, encontrar um dispositivo USB perdido é uma armadilha clássica (Baiting). Qual é o procedimento correto em vez de plugar no computador?"
+      </div>
+      <div class="cartao">
+        <h3>INCIDENTE REGISTRADO ✔</h3>
+        Conduta segura validada. Vocês não conectaram um dispositivo desconhecido e reportaram à segurança.
+        <div class="flag">INCIDENTE_REPORTADO_2026</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

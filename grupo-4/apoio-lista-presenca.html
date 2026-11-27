@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Grupo 4 · Lista de presença</title>
+<style>
+  @page { size: A4; margin: 12mm; }
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", Arial, sans-serif; color: #1f2328; margin: 0; background: #fff; }
+  .folha { width: 186mm; margin: 0 auto; }
+  h1 { font-size: 18px; margin: 0 0 2px; }
+  .meta { font-size: 13px; color: #424a53; margin-bottom: 10px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { border: 1px solid #424a53; padding: 0 6px; height: 9.2mm; text-align: left; }
+  th { background: #eaeef2; height: 8mm; }
+  td:first-child, th:first-child { width: 10mm; text-align: center; }
+  .eq { width: 20mm; }
+  .ass { width: 62mm; }
+</style>
+</head>
+<body>
+<div class="folha">
+  <h1>Lista de Presença · Escape Room de Cibersegurança: Desvendando o Acesso Proibido</h1>
+  <div class="meta">Data: 30/11/2026 &nbsp;&nbsp; Horário: 19h &nbsp;&nbsp; Local: DCC 01</div>
+  <table>
+    <thead><tr><th>Nº</th><th>Nome completo (como sairá no certificado)</th><th class="eq">Equipe</th><th class="ass">Assinatura</th></tr></thead>
+    <tbody id="linhas"></tbody>
+  </table>
+</div>
+<script>
+  const tb = document.getElementById('linhas');
+  for (let i = 1; i <= 26; i++) tb.insertAdjacentHTML('beforeend', `<tr><td>${i}</td><td></td><td></td><td></td></tr>`);
+</script>
+</body>
+</html>
