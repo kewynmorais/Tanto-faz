@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Escape Room de Cibersegurança</title>
+<style>
+  :root { --verde: #22c55e; --fundo: #111; --cartao: #1a1a1a; --borda: #2a2a2a; --texto: #e5e5e5; --suave: #9ca3af; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--fundo); color: var(--texto); font-family: "Segoe UI", Arial, sans-serif; }
+  main { max-width: 860px; margin: 0 auto; padding: 48px 16px 64px; }
+  .tag { font-family: Consolas, monospace; color: var(--verde); font-size: 14px; letter-spacing: 1px; }
+  h1 { font-size: clamp(32px, 6vw, 54px); line-height: 1.05; margin: 10px 0 8px; color: #fff; }
+  h1 span { color: var(--verde); }
+  .sub { color: var(--suave); font-size: 17px; margin: 0 0 8px; }
+  .info { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 40px; }
+  .info div { border: 1px solid var(--borda); background: var(--cartao); padding: 8px 14px; border-radius: 6px; font-size: 15px; }
+  .info b { color: var(--verde); }
+  h2 { font-size: 20px; margin: 32px 0 12px; padding-left: 10px; border-left: 4px solid var(--verde); }
+  .grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+  a.item { display: block; text-decoration: none; color: var(--texto); background: var(--cartao); border: 1px solid var(--borda); border-radius: 8px; padding: 14px 16px; transition: border-color .15s, transform .15s; }
+  a.item:hover { border-color: var(--verde); transform: translateY(-2px); }
+  a.item b { display: block; color: #fff; font-size: 16px; margin-bottom: 4px; }
+  a.item span { color: var(--suave); font-size: 13px; }
+  footer { margin-top: 48px; color: #6b7280; font-size: 13px; }
+</style>
+</head>
+<body>
+<main>
+  <div class="tag">&gt; DIA DA SEGURANÇA CIBERNÉTICA_</div>
+  <h1>Escape Room de <span>Cibersegurança</span></h1>
+  <p class="sub">Desvendando o Acesso Proibido</p>
+  <div class="info">
+    <div><b>Quando:</b> 30 de novembro</div>
+    <div><b>Horário:</b> 19h</div>
+    <div><b>Onde:</b> DCC 01</div>
+    <div><b>Equipes:</b> 3 a 5 pessoas</div>
+  </div>
+
+  <h2>Grupo 2 · OSINT e Exposição em Redes</h2>
+  <div class="grade">
+    <a class="item" href="grupo-2/pista-fisica-perfil.html"><b>Pista física</b><span>Perfil impresso + cartão de dica</span></a>
+    <a class="item" href="grupo-2/apoio-divisao-equipes.html"><b>Divisão de equipes</b><span>Cola os nomes e sorteia</span></a>
+    <a class="item" href="grupo-2/debriefing-grupo-2.pptx"><b>Slides do debriefing</b><span>Baixar .pptx</span></a>
+  </div>
+
+  <h2>Grupo 4 · Baiting e Segurança Física</h2>
+  <div class="grade">
+    <a class="item" href="grupo-4/pista-fisica-pendrives.html"><b>Pista física</b><span>Etiquetas, protocolo e cartões</span></a>
+    <a class="item" href="grupo-4/apoio-qrcode.html"><b>QR Code da avaliação</b><span>Projetar em tela cheia (F11)</span></a>
+    <a class="item" href="grupo-4/apoio-lista-presenca.html"><b>Lista de presença</b><span>Imprimir</span></a>
+    <a class="item" href="grupo-4/debriefing-grupo-4.pptx"><b>Slides do debriefing</b><span>Baixar .pptx</span></a>
+  </div>
+
+  <footer>Workshop de Cibersegurança · material de organização</footer>
+</main>
+</body>
+</html>
