@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Escape Room // Cybersecurity</title>
+    <style>
+        :root {
+            color-scheme: dark;
+            --bg: #070a12;
+            --panel: #101728;
+            --panel-border: #26334d;
+            --cyan: #45d3ff;
+            --green: #68e49b;
+            --red: #ff7474;
+            --text: #e7edf7;
+            --muted: #9daac2;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            padding: 24px;
+            background:
+                radial-gradient(circle at top, rgba(69, 211, 255, 0.10), transparent 36rem),
+                var(--bg);
+            color: var(--text);
+            font-family: Inter, "Segoe UI", Arial, sans-serif;
+        }
+
+        .game {
+            width: min(760px, 100%);
+        }
+
+        .hud {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+            color: var(--muted);
+            font-size: 0.82rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        #timer {
+            color: var(--cyan);
+            font-variant-numeric: tabular-nums;
+            font-size: 1rem;
+            font-weight: 700;
+        }
+
+        #score { color: var(--green); font-weight: 700; }
+
+        .progress {
+            height: 4px;
+            margin-bottom: 16px;
+            border-radius: 999px;
+            background: #1a2336;
+            overflow: hidden;
+        }
+
+        #progress-bar {
+            width: 25%;
+            height: 100%;
+            background: var(--cyan);
+            transition: width 240ms ease;
+        }
+
+        .enigma-container,
+        #final-screen {
+            min-height: 330px;
+            border: 1px solid var(--panel-border);
+            border-radius: 14px;
+            padding: clamp(24px, 5vw, 44px);
+            background: rgba(16, 23, 40, 0.96);
+            box-shadow: 0 24px 70px rgba(0, 0, 0, 0.35);
+        }
+
+        .enigma-container[hidden],
+        #final-screen[hidden] { display: none; }
+
+        h1, h2 {
+            margin-top: 0;
+            letter-spacing: 0.02em;
+        }
+
+        h2 { color: var(--cyan); }
+
+        p {
+            line-height: 1.65;
+            color: #bdc7d8;
+        }
+
+        .answer-row {
+            display: flex;
+            gap: 10px;
+            margin-top: 24px;
+        }
+
+        input {
+            width: 100%;
+            min-width: 0;
+            border: 1px solid #344258;
+            border-radius: 8px;
+            padding: 12px 14px;
+            background: #090d18;
+            color: var(--text);
+            font: inherit;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: var(--cyan);
+            box-shadow: 0 0 0 3px rgba(69, 211, 255, 0.12);
+        }
+
+        button {
+            flex: 0 0 auto;
+            border: 0;
+            border-radius: 8px;
+            padding: 12px 18px;
+            background: var(--cyan);
+            color: #06101a;
+            font: inherit;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        button:hover { filter: brightness(1.08); }
+        button:active { transform: translateY(1px); }
+
+        #feedback-enigma-1,
+        #feedback-enigma-2,
+        #feedback-enigma-3,
+        #feedback-enigma-4,
+        #final-screen p {
+            min-height: 24px;
+            margin-bottom: 0;
+        }
+
+        .success { color: var(--green) !important; }
+        .error { color: var(--red) !important; }
+
+        #final-screen {
+            text-align: center;
+            display: grid;
+            place-content: center;
+        }
+
+        #final-screen h1 { color: var(--green); }
+
+        @media (max-width: 560px) {
+            body { padding: 12px; }
+            .hud { font-size: 0.72rem; }
+            .answer-row { flex-direction: column; }
+            button { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <main class="game">
+        <div class="hud" aria-live="polite">
+            <span id="phase-label">Fase 1 de 4</span>
+            <span>Pontos: <span id="score">0</span>/10</span>
+            <time id="timer" aria-label="Tempo restante">35:00</time>
+        </div>
+        <div class="progress" aria-hidden="true">
+            <div id="progress-bar"></div>
+        </div>
+
+        <section id="enigma-1" class="enigma-container" data-phase="1">
+            <h2>Fase 01 // Engenharia Social</h2>
+            <p>Analise os 3 e-mails na bancada. Qual é o domínio malicioso utilizado no ataque?</p>
+            <div class="answer-row">
+                <input type="text" id="flag-enigma-1" placeholder="Digite o domínio falso..." autocomplete="off">
+                <button type="button" onclick="validarEnigma1()">Validar</button>
+            </div>
+            <p id="feedback-enigma-1" aria-live="polite"></p>
+        </section>
+
+        <section id="enigma-2" class="enigma-container" data-phase="2" hidden>
+            <h2>Fase 02 // OSINT &amp; Engenharia Social</h2>
+            <p>A senha segue o padrão: nome do animal de estimação + ano de nascimento + "!".</p>
+            <div class="answer-row">
+                <input type="text" id="flag-enigma-2" placeholder="Digite a senha descoberta..." autocomplete="off">
+                <button type="button" onclick="validarEnigma2()">Validar</button>
+            </div>
+            <p id="feedback-enigma-2" aria-live="polite"></p>
+        </section>
+
+        <section id="enigma-3" class="enigma-container" data-phase="3" hidden>
+            <h2>Fase 03 // Criptografia Clássica</h2>
+            <p>Decifre a palavra interceptada usando Cifra de César (deslocamento +3).</p>
+            <div class="answer-row">
+                <input type="text" id="flag-enigma-3" placeholder="Digite a palavra decifrada..." autocomplete="off">
+                <button type="button" onclick="validarEnigma3()">Validar</button>
+            </div>
+            <p id="feedback-enigma-3" aria-live="polite"></p>
+        </section>
+
+        <section id="enigma-4" class="enigma-container" data-phase="4" hidden>
+            <h2>Fase 04 // Segurança Física &amp; Baiting</h2>
+            <p>Siga os protocolos de segurança para dispositivos desconhecidos e insira o código de encerramento.</p>
+            <div class="answer-row">
+                <input type="text" id="flag-enigma-4" placeholder="CÓDIGO_DO_PROTOCOLO" autocomplete="off">
+                <button type="button" onclick="validarEnigma4()">Finalizar Missão</button>
+            </div>
+            <p id="feedback-enigma-4" aria-live="polite"></p>
+        </section>
+
+        <section id="final-screen" hidden>
+            <h1 id="final-title">Missão concluída</h1>
+            <p id="final-message"></p>
+            <p id="final-score"></p>
+        </section>
+    </main>
+
+    <script>
+        let currentPhase = 1;
+        const totalTimeSeconds = 35 * 60;
+        let remainingSeconds = totalTimeSeconds;
+        let score = 0;
+        let timerId = null;
+        let transitioning = false;
+        let gameFinished = false;
+
+        function formatTime(seconds) {
+            const minutes = Math.floor(seconds / 60);
+            const remainder = seconds % 60;
+            return [minutes, remainder].map(value => String(value).padStart(2, "0")).join(":");
+        }
+
+        function startTimer() {
+            timerId = window.setInterval(() => {
+                remainingSeconds = Math.max(0, remainingSeconds - 1);
+                document.getElementById("timer").textContent = formatTime(remainingSeconds);
+                if (remainingSeconds === 0) {
+                    finishGame(false);
+                }
+            }, 1000);
+        }
+
+        function stopTimer() {
+            if (timerId !== null) {
+                window.clearInterval(timerId);
+                timerId = null;
+            }
+        }
+
+        function setFeedback(id, message, success) {
+            const feedback = document.getElementById(id);
+            feedback.textContent = message;
+            feedback.className = success ? "success" : "error";
+        }
+
+        function updateScore(points) {
+            score = Math.max(0, Math.min(10, score + points));
+            document.getElementById("score").textContent = score;
+        }
+
+        function validateAnswer(phase, response, correctAnswer, successMessage, errorMessage) {
+            if (gameFinished || transitioning || phase !== currentPhase) return;
+
+            if (response === correctAnswer) {
+                updateScore(3);
+                setFeedback(
+                    `feedback-enigma-${phase}`,
+                    `${successMessage} +3 pontos. Placar: ${score}/10.`,
+                    true
+                );
+                transitioning = true;
+                window.setTimeout(() => {
+                    if (phase === 4) {
+                        finishGame(true);
+                        return;
+                    }
+                    avancarFase();
+                    transitioning = false;
+                }, 700);
+            } else {
+                updateScore(-2);
+                setFeedback(
+                    `feedback-enigma-${phase}`,
+                    `${errorMessage} -2 pontos. Placar: ${score}/10.`,
+                    false
+                );
+            }
+        }
+
+        function avancarFase() {
+            document.getElementById(`enigma-${currentPhase}`).hidden = true;
+            currentPhase += 1;
+
+            if (currentPhase <= 4) {
+                const nextPhase = document.getElementById(`enigma-${currentPhase}`);
+                nextPhase.hidden = false;
+                document.getElementById("phase-label").textContent = `Fase ${currentPhase} de 4`;
+                document.getElementById("progress-bar").style.width = `${currentPhase * 25}%`;
+                nextPhase.querySelector("input").focus();
+            }
+        }
+
+        function finishGame(won) {
+            if (gameFinished) return;
+            gameFinished = true;
+            transitioning = false;
+            stopTimer();
+            document.querySelectorAll(".enigma-container").forEach(phase => {
+                phase.hidden = true;
+            });
+            document.getElementById("phase-label").textContent = won ? "Missão concluída" : "Tempo esgotado";
+            document.getElementById("progress-bar").style.width = won
+                ? "100%"
+                : `${((currentPhase - 1) / 4) * 100}%`;
+            document.getElementById("final-title").textContent = won ? "Missão concluída!" : "Tempo esgotado";
+            document.getElementById("final-message").textContent = won
+                ? `Vocês concluíram o Escape Room com segurança em ${formatTime(totalTimeSeconds - remainingSeconds)}.`
+                : "O tempo acabou antes da conclusão da missão.";
+            document.getElementById("final-score").textContent = `Pontuação final: ${score}/10.`;
+            document.getElementById("final-screen").hidden = false;
+        }
+
+        function validarEnigma1() {
+            let resposta = document.getElementById("flag-enigma-1").value.trim().toLowerCase();
+            resposta = resposta.replace(/^\[/, "").replace(/^https?:\/\//, "").split("/")[0].split("]")[0];
+            validateAnswer(
+                1,
+                resposta,
+                "portal-alun0.edu.br",
+                "Flag aceita! Domínio fraudulento identificado.",
+                "Domínio incorreto. Verifique caractere por caractere nos papéis."
+            );
+        }
+
+        function validarEnigma2() {
+            const resposta = document.getElementById("flag-enigma-2").value.trim();
+            validateAnswer(
+                2,
+                resposta,
+                "Zeus1994!",
+                "Senha quebrada! Acesso concedido.",
+                'Senha incorreta. Confira maiúsculas, nome do pet, ano e o símbolo "!".'
+            );
+        }
+
+        function validarEnigma3() {
+            const resposta = document.getElementById("flag-enigma-3").value.trim().toUpperCase();
+            validateAnswer(
+                3,
+                resposta,
+                "HACKING",
+                "Mensagem decifrada com sucesso!",
+                "Texto incorreto. Para decifrar +3, volte 3 letras no alfabeto."
+            );
+        }
+
+        function validarEnigma4() {
+            const resposta = document.getElementById("flag-enigma-4").value.trim().toUpperCase();
+            validateAnswer(
+                4,
+                resposta,
+                "INCIDENTE_REPORTADO_2026",
+                "Código correto! Encerrando a missão.",
+                "Código inválido. Nunca conecte dispositivos desconhecidos; reporte à segurança!"
+            );
+        }
+
+        document.querySelectorAll(".answer-row input").forEach(input => {
+            input.addEventListener("keydown", event => {
+                if (event.key === "Enter") {
+                    const phase = input.closest(".enigma-container").dataset.phase;
+                    window[`validarEnigma${phase}`]();
+                }
+            });
+        });
+
+        startTimer();
+    </script>
+</body>
+</html>
